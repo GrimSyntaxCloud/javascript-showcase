@@ -3,10 +3,12 @@ set -eu
 cd "$(dirname "$0")"
 # The four nonoptional runtime JARs are pinned to official MongoDB Maven 5.17.0.
 # Existing downloaded artifacts are checked against the release receipt.
-(cd lib && shasum -a 256 -c ../dependency-checksums.txt)
+(cd lib && if command -v sha256sum >/dev/null 2>&1; then sha256sum -c ../dependency-checksums.txt; else shasum -a 256 -c ../dependency-checksums.txt; fi)
 mkdir -p classes/site test-classes package/lib
-javac --release 21 --add-modules jdk.httpserver -cp 'lib/*' -d classes src/*.java
-javac --release 21 -cp 'classes:lib/*' -d test-classes tests/WeatherCacheTest.java
+javac --release "${FIELD_JAVA_RELEASE:-21}" --add-modules jdk.httpserver -cp 'lib/*' -d classes src/*.java
+if [ "${FIELD_ARTIFACT_ONLY:-0}" != 1 ]; then
+  javac --release 21 -cp 'classes:lib/*' -d test-classes tests/WeatherCacheTest.java
+fi
 cp static/* classes/site/
 cp lib/*.jar package/lib/
 jar --create --file package/app.jar --manifest manifest.mf -C classes .
