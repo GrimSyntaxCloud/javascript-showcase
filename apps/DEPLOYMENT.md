@@ -1,4 +1,6 @@
-# Managed free-demo deployment
+# Historical managed free-demo deployment
+
+These instructions describe the retired Azure Static Web Apps deployment, not the active Azure for Students F1 App Service deployments. The current public URLs are [Interval](https://gsc-interval-student-be.azurewebsites.net/) (Node.js 22) and [FIELD](https://gsc-field-student-be.azurewebsites.net/) (Java 21). The current shared Cosmos Mongo compatibility is 7.0; the version details below are historical. Do not use this guide to publish the live App Services.
 
 Each app is its own Azure Static Web Apps **Free** resource with managed Node.js 22 Functions. No separate paid compute, storage account or monitoring service is created by these workflows. Keep the Azure subscription spending limit enabled.
 
@@ -38,4 +40,4 @@ npm audit --prefix apps/field/api --audit-level=low
 
 FIELD integration tests use a disposable local MongoDB instance, never the Azure database. They verify concurrency across independent instances, shared backoff, provider revalidation, no geometry retention and fixed cache-slot replacement. The CI workflow uses Node.js 22. After deployment, verify the health route, an Interval fictional registration and a FIELD city forecast in a browser before announcing the demo as live.
 
-FIELD pins MongoDB driver 6.21 because the existing Cosmos endpoint is Mongo 4.2. Driver 7.6+ requires MongoDB 4.4/wire version 9; major driver proposals are held until the backend supports them. Patch/minor updates and vulnerability alerts remain enabled. See the [official compatibility tables](https://www.mongodb.com/docs/drivers/compatibility/).
+The original FIELD setup pinned MongoDB driver 6.21 because the then-existing Cosmos endpoint was Mongo 4.2. Driver 7.6+ requires MongoDB 4.4/wire version 9; major driver proposals are held until the backend supports them. Patch/minor updates and vulnerability alerts remain enabled. See the [official compatibility tables](https://www.mongodb.com/docs/drivers/compatibility/).
