@@ -31,6 +31,12 @@ jobs:
           name: azure-interval
           path: release/interval
           retention-days: 3
+      - name: Verify uploaded package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: azure-interval
+          path: verified-artifact
+      - run: diff -r --exclude='.*' release/interval verified-artifact
   deploy:
     needs: checks
     if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && vars.AZURE_INTERVAL_DEPLOY_ENABLED == 'true'
