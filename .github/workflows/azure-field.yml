@@ -33,7 +33,7 @@ jobs:
           retention-days: 3
   deploy:
     needs: checks
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AZURE_FIELD_DEPLOY_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && vars.AZURE_FIELD_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: azure-field
