@@ -33,12 +33,12 @@ Public repository and GitHub Pages hosting use the free offering. The original `
 
 ## Managed API demos
 
-`apps/interval` and `apps/field` are separate Azure Static Web Apps packages. They are **not** included in the GitHub Pages artifact. Both are deployed with managed Node.js 22 APIs in the existing free Azure setup; no App Service plan, premium Functions, paid geocoding service or Application Insights is required.
+`apps/interval` and `apps/field` are **not** included in the GitHub Pages artifact. The public demos now run on Azure for Students Free F1 App Service: Interval on Node.js 22 and FIELD on Java 21. The original Static Web Apps packages remain historical source.
 
-- **[Interval](https://lively-desert-0d824e10f.2.azurestaticapps.net/):** fictional event form with server-side validation and original fixed statistics. Submission data is discarded, never logged or persisted. No database or app settings required.
-- **[FIELD](https://lively-tree-03a3d9f0f.5.azurestaticapps.net/):** MET Norway forecast gateway plus local GeoNames city catalog. Shared Mongo cache on the existing free Cosmos database enforces a global request gate and fixed-size cache across API instances. See [deployment notes](apps/DEPLOYMENT.md) and [provider attribution](apps/field/PROVIDER-NOTES.md).
+- **[Interval](https://gsc-interval-student-be.azurewebsites.net/):** fictional event form with server-side validation and original fixed statistics. Submission data is discarded, never logged or persisted. No database or app settings required.
+- **[FIELD](https://gsc-field-student-be.azurewebsites.net/):** MET Norway forecast gateway plus local GeoNames city catalog. Shared Mongo cache on the existing free Cosmos database enforces a global request gate and fixed-size cache across API instances. See [deployment notes](apps/DEPLOYMENT.md) and [provider attribution](apps/field/PROVIDER-NOTES.md).
 
-Separate workflows test/audit each API, package only production dependencies, and deploy to `azure-interval` or `azure-field` environments. The deployment jobs remain disabled until the corresponding repository variable is set to `true` and that environment's deployment token is present. Publishing these packages requires verifying existing Azure Free capacity first.
+Separate workflows test/audit each historical Node API and package its production dependencies. Their old Static Web Apps deployments require explicit manual dispatch and the corresponding opt-in variable; do not use these workflows to redeploy the live App Services. The linked deployment guide describes the historical setup.
 
 Live validation on October 21, 2026 covered Meme Press image export, Still task persistence, Interval's actual fictional form submission and unchanged sample charts, and FIELD's manual city lookup, live forecast, unit conversion, shared cache and invalid-coordinate response. Fifteen automated behavior/integration tests pass; both managed API dependency audits report no known vulnerabilities at that time.
 
